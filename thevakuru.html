@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TheVakuru.shop — Premium Web Design Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;cursor:none!important}
+:root{--p:#a855f7;--b:#3b82f6;--c:#06b6d4;--gp:rgba(168,85,247,.4);--gb:rgba(59,130,246,.4)}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.fd{font-family:'Syne',sans-serif}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:var(--p);border-radius:2px}
+.gt{background:linear-gradient(135deg,#a855f7,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gta{background:linear-gradient(270deg,#a855f7,#3b82f6,#06b6d4,#a855f7);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gs 4s ease infinite}
+@keyframes gs{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08)}
+.glass2{background:rgba(168,85,247,.05);backdrop-filter:blur(30px);border:1px solid rgba(168,85,247,.2)}
+@keyframes ab{0%,100%{border-color:rgba(168,85,247,.4);box-shadow:0 0 15px rgba(168,85,247,.2)}50%{border-color:rgba(59,130,246,.6);box-shadow:0 0 25px rgba(59,130,246,.3)}}
+.ab{animation:ab 3s ease-in-out infinite}
+@keyframes fiu{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fl{animation:fl 4s ease-in-out infinite}
+.grid-bg{background-image:linear-gradient(rgba(168,85,247,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.05) 1px,transparent 1px);background-size:60px 60px}
+.wa{background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 0 20px rgba(37,211,102,.4);transition:all .3s ease}
+.wa:hover{box-shadow:0 0 35px rgba(37,211,102,.7);transform:translateY(-2px) scale(1.03)}
+.reveal{opacity:0;transform:translateY(50px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes loadBar{from{width:0}to{width:100%}}
+.sdiv{height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.5),rgba(59,130,246,.5),transparent)}
+.di{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#fff;transition:all .3s ease;width:100%;padding:12px 16px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px}
+.di:focus{border-color:rgba(168,85,247,.6);box-shadow:0 0 15px rgba(168,85,247,.2);outline:none}
+.di::placeholder{color:rgba(255,255,255,.3)}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
+.scanline{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.3),transparent);animation:scan 8s linear infinite;pointer-events:none;z-index:999}
+.btn1{background:linear-gradient(135deg,#a855f7,#3b82f6);position:relative;overflow:hidden;transition:all .3s ease;border:none;color:#fff;font-family:'DM Sans',sans-serif;font-weight:600}
+.btn1::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .4s ease}
+.btn1:hover::before{left:100%}
+.btn1:hover{box-shadow:0 0 30px rgba(168,85,247,.6),0 0 60px rgba(59,130,246,.3);transform:translateY(-2px)}
+.btn2{background:transparent;border:1px solid rgba(168,85,247,.5);color:#fff;transition:all .3s ease}
+.btn2:hover{border-color:rgba(168,85,247,1);box-shadow:0 0 20px rgba(168,85,247,.4);background:rgba(168,85,247,.1);transform:translateY(-2px)}
+@keyframes ss{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.ssl{animation:ss 20s linear infinite}
+/* Cursor */
+#cur{position:fixed;width:12px;height:12px;border-radius:50%;background:#a855f7;box-shadow:0 0 10px #a855f7,0 0 20px #a855f7;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s}
+#cur2{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(168,85,247,.5);box-shadow:0 0 15px rgba(168,85,247,.2);pointer-events:none;z-index:9997;transform:translate(-50%,-50%)}
+/* Loader */
+#loader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-col:column;align-items:center;justify-content:center;flex-direction:column}
+#lring{width:96px;height:96px;position:relative;margin-bottom:32px}
+#lring div{position:absolute;border-radius:50%;border:1px solid}
+#lring div:nth-child(1){inset:0;border-color:rgba(168,85,247,.3);animation:ss 20s linear infinite}
+#lring div:nth-child(2){inset:8px;border-color:rgba(59,130,246,.4);animation:ss 15s linear infinite reverse}
+#lring div:nth-child(3){inset:16px;border-color:rgba(168,85,247,.6);animation:ss 8s linear infinite}
+#ldot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#ldot span{width:16px;height:16px;border-radius:50%;background:#a855f7;box-shadow:0 0 20px #a855f7,0 0 40px #a855f7}
+#lbar{width:192px;height:1px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;margin-top:32px}
+#lbarfill{height:100%;background:linear-gradient(90deg,#a855f7,#3b82f6);box-shadow:0 0 10px rgba(168,85,247,.8);width:0;transition:width .1s}
+/* Navbar */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 0;transition:all .5s ease}
+nav.scrolled{padding:12px 0;background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;background:linear-gradient(135deg,#a855f7,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.05em}
+.logo span{-webkit-text-fill-color:rgba(255,255,255,.4)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;background:none;border:none;font-family:'DM Sans',sans-serif}
+.nav-links a:hover{color:#fff}
+.hamburger{display:none;flex-direction:column;gap:6px;background:none;border:none;padding:8px;cursor:pointer}
+.hamburger span{width:24px;height:1px;background:#fff;transition:all .3s}
+.mob-menu{display:none;padding:24px;flex-direction:column;gap:16px;background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.05)}
+.mob-menu a{color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:none;border:none;font-family:'DM Sans',sans-serif;text-align:left}
+/* Hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pcanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,black 80%);pointer-events:none}
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 24px;max-width:1100px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);padding:8px 16px;border-radius:999px;margin-bottom:32px;opacity:0;animation:fiu .8s ease .2s forwards}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(40px,8vw,96px);font-weight:700;line-height:1;margin-bottom:24px;opacity:0;animation:fiu .8s ease .4s forwards}
+.hero-sub{color:rgba(255,255,255,.5);font-size:clamp(15px,2vw,20px);max-width:600px;margin:0 auto 40px;line-height:1.6;opacity:0;animation:fiu .8s ease .6s forwards}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;opacity:0;animation:fiu .8s ease .8s forwards}
+.hero-btns button,.hero-btns a{padding:16px 32px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.05em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.stats{margin-top:64px;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;opacity:0;animation:fiu .8s ease 1s forwards}
+.stat{text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;background:linear-gradient(135deg,#a855f7,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-l{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.1em;margin-top:4px}
+.scroll-ind{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.4;animation:fl 2s ease-in-out infinite}
+.scroll-ind span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* Showcase */
+#work{padding:128px 24px;position:relative}
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,52px);font-weight:700;margin-bottom:16px}
+.sec-sub{color:rgba(255,255,255,.4);max-width:520px;margin:0 auto;line-height:1.6}
+.proj-card{border-radius:16px;overflow:hidden;margin-bottom:32px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:flex;flex-wrap:wrap;transition:box-shadow .3s,border-color .3s;transform-style:preserve-3d}
+.proj-preview{flex:1;min-width:280px;background:#0a0a0a;min-height:320px;position:relative;overflow:hidden}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.5)}
+.browser-dots{display:flex;gap:4px}
+.browser-dots span{width:10px;height:10px;border-radius:50%}
+.url-bar{flex:1;background:rgba(255,255,255,.05);border-radius:4px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,.2);font-family:monospace;text-align:center}
+.proj-info{flex:1;min-width:280px;padding:32px}
+.proj-info h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.proj-type{font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+.proj-desc{color:rgba(255,255,255,.5);font-size:14px;line-height:1.7;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{font-size:11px;padding:4px 12px;border-radius:999px}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px;align-items:center}
+.tech-label{color:rgba(255,255,255,.3);font-size:12px;margin-right:4px}
+.tech{font-size:11px;color:rgba(255,255,255,.5);padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.05)}
+/* Video Section */
+#videos{padding:128px 24px;position:relative}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1280px;margin:0 auto}
+.vid-card{border-radius:16px;overflow:hidden;border:1px solid rgba(168,85,247,.2);background:rgba(255,255,255,.03);transition:box-shadow .3s}
+.vid-screen{height:200px;position:relative;overflow:hidden}
+.vid-info{padding:20px}
+.vid-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;margin-bottom:4px}
+.vid-desc{color:rgba(255,255,255,.4);font-size:12px;margin-bottom:12px}
+.vid-labels{display:flex;flex-wrap:wrap;gap:6px}
+.vlabel{font-size:11px;padding:2px 10px;border-radius:999px}
+/* Why Us */
+#why-us{padding:128px 24px;position:relative}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1280px;margin:0 auto}
+.feat-card{border-radius:16px;padding:32px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);transition:box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.feat-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px;transition:transform .3s}
+.feat-card:hover .feat-icon{transform:scale(1.1)}
+.feat-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:12px}
+.feat-desc{color:rgba(255,255,255,.5);font-size:14px;line-height:1.7;margin-bottom:20px}
+.feat-details{display:flex;flex-direction:column;gap:6px}
+.feat-detail{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.4)}
+.feat-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+/* Process */
+.process{margin-top:80px;max-width:1280px;margin-left:auto;margin-right:auto}
+.proc-steps{display:flex;flex-wrap:wrap;gap:0;position:relative;margin-top:40px}
+.proc-line{position:absolute;top:32px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.3),rgba(59,130,246,.3),transparent)}
+.proc-step{flex:1;min-width:160px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.proc-num{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#a855f7;border:1px solid rgba(168,85,247,.4);background:#000;box-shadow:0 0 20px rgba(168,85,247,.2);position:relative;z-index:1;margin-bottom:16px}
+.proc-label{font-family:'Syne',sans-serif;font-weight:600;margin-bottom:8px}
+.proc-text{color:rgba(255,255,255,.4);font-size:12px;line-height:1.6}
+/* Testimonials */
+#testimonials{padding:128px 0;position:relative;overflow:hidden}
+.test-track{display:flex;gap:24px;overflow:hidden;padding-bottom:16px}
+.test-card{flex-shrink:0;width:300px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;position:relative;transition:box-shadow .3s}
+.stars{display:flex;gap:2px;margin-bottom:16px}
+.test-text{color:rgba(255,255,255,.6);font-size:14px;line-height:1.7;margin-bottom:20px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.author-name{font-size:14px;font-weight:500}
+.author-role{color:rgba(255,255,255,.4);font-size:12px}
+.quote-mark{position:absolute;top:16px;right:20px;font-size:48px;font-family:'Syne',sans-serif;opacity:.05;line-height:1;pointer-events:none}
+.fade-l{position:absolute;left:0;top:0;bottom:0;width:96px;background:linear-gradient(90deg,black,transparent);pointer-events:none;z-index:2}
+.fade-r{position:absolute;right:0;top:0;bottom:0;width:96px;background:linear-gradient(-90deg,black,transparent);pointer-events:none;z-index:2}
+/* Contact */
+#contact{padding:128px 24px;position:relative}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1100px;margin:0 auto;align-items:start}
+.quick-links{display:flex;flex-direction:column;gap:16px}
+.ql-btn{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;text-decoration:none;color:#fff;transition:all .3s;border:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif}
+.ql-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ql-title{font-weight:600;font-size:15px;display:block;margin-bottom:2px}
+.ql-sub{color:rgba(255,255,255,.5);font-size:13px;display:block}
+.ql-arr{margin-left:auto;opacity:.5}
+.trust{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.trust-label{color:rgba(255,255,255,.3);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.trust-item{color:rgba(255,255,255,.5);font-size:13px;margin-bottom:8px}
+.form-card{background:rgba(168,85,247,.05);backdrop-filter:blur(30px);border:1px solid rgba(168,85,247,.2);border-radius:16px;padding:32px}
+.form-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:24px}
+.fl-group{margin-bottom:16px}
+.fl-label{color:rgba(255,255,255,.5);font-size:11px;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:6px}
+.form-hint{color:rgba(255,255,255,.2);font-size:11px;text-align:center;margin-top:8px}
+.success-msg{text-align:center;padding:32px 0}
+.success-msg .emoji{font-size:48px;margin-bottom:16px}
+.success-msg h3{font-family:'Syne',sans-serif;font-size:20px;margin-bottom:8px}
+.success-msg p{color:rgba(255,255,255,.5);font-size:14px}
+/* Footer */
+footer{padding:64px 24px;border-top:1px solid rgba(255,255,255,.05);position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.6),rgba(59,130,246,.6),transparent)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1280px;margin:0 auto 48px}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;background:linear-gradient(135deg,#a855f7,#3b82f6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.footer-logo span{-webkit-text-fill-color:rgba(255,255,255,.3)}
+.footer-desc{color:rgba(255,255,255,.4);font-size:14px;line-height:1.7;max-width:280px;margin-bottom:24px}
+.socials{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:all .3s;text-decoration:none}
+.footer-col-title{color:rgba(255,255,255,.3);font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer-link{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .2s;background:none;border:none;font-family:'DM Sans',sans-serif;text-align:left}
+.footer-link:hover{color:#fff}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1280px;margin:0 auto;padding-top:24px;border-top:1px solid;border-image:linear-gradient(90deg,transparent,rgba(168,85,247,.5),rgba(59,130,246,.5),transparent) 1}
+.footer-copy{color:rgba(255,255,255,.25);font-size:12px}
+.avail{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.25);font-size:12px}
+.avail .dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+/* Floating WA */
+#float-wa{position:fixed;bottom:24px;right:24px;z-index:40;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 0 20px rgba(37,211,102,.4);transition:all .3s}
+#float-wa:hover{box-shadow:0 0 35px rgba(37,211,102,.7);transform:scale(1.1)}
+#float-wa .ping{position:absolute;inset:0;border-radius:50%;background:#4ade80;opacity:.3;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.3}100%{transform:scale(1.8);opacity:0}}
+/* Responsive */
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mob-menu.open{display:flex}
+  .proc-line{display:none}
+  .proc-steps{gap:24px}
+}
+@media(max-width:600px){.hero-btns{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur2"></div>
+<div class="scanline"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div id="lring">
+    <div></div><div></div><div></div>
+    <div id="ldot"><span></span></div>
+  </div>
+  <div class="fd gta" style="font-size:18px;letter-spacing:.3em;text-transform:uppercase">TheVakuru.shop</div>
+  <div id="lbar"><div id="lbarfill"></div></div>
+  <div id="lpct" style="color:rgba(255,255,255,.3);font-size:12px;font-family:monospace;margin-top:12px">0%</div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">TheVakuru<span>.shop</span></div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/919700171785" target="_blank" class="wa" style="padding:10px 20px;border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:8px">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <button class="hamburger" id="hbg" onclick="toggleMenu()">
+      <span id="h1"></span><span id="h2"></span><span id="h3"></span>
+    </button>
+  </div>
+  <div class="mob-menu" id="mobMenu">
+    <a href="#work" onclick="closeMenu()">Work</a>
+    <a href="#why-us" onclick="closeMenu()">Why Us</a>
+    <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="https://wa.me/919700171785" target="_blank" class="wa" style="padding:12px 20px;border-radius:999px;color:#fff;text-decoration:none;text-align:center;font-weight:500">WhatsApp Us</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <canvas id="pcanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span style="color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:500">Premium Web Design Agency</span>
+    </div>
+    <h1 class="hero-h1">
+      <span style="display:block;margin-bottom:4px">Websites That</span>
+      <span style="display:block;margin-bottom:4px">Turn Visitors Into</span>
+      <span id="heroWord" class="gta" style="display:block"></span>
+    </h1>
+    <p class="hero-sub">We build modern, fast, premium websites for cafes, brands, creators, and businesses across India.</p>
+    <div class="hero-btns">
+      <button class="btn1" style="padding:16px 32px;border-radius:999px;font-size:15px" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View Our Work</button>
+      <a href="https://wa.me/919700171785" target="_blank" class="wa" style="padding:16px 32px;border-radius:999px;font-size:15px;font-weight:600;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Contact on WhatsApp
+      </a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Projects Delivered</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Client Satisfaction</div></div>
+      <div class="stat"><div class="stat-n">3×</div><div class="stat-l">Faster Loading</div></div>
+      <div class="stat"><div class="stat-n">24h</div><div class="stat-l">Response Time</div></div>
+    </div>
+    <div class="scroll-ind">
+      <span>Scroll</span>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- Showcase -->
+<section id="work" style="padding:128px 24px;position:relative">
+  <div class="grid-bg" style="position:absolute;inset:0;opacity:.3;pointer-events:none"></div>
+  <div class="sdiv" style="margin-bottom:64px"></div>
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" style="color:#a855f7">Portfolio</div>
+      <h2 class="sec-title fd">Our Digital <span class="gt">Creations</span></h2>
+      <p class="sec-sub">Every project crafted with precision and a relentless focus on converting visitors into customers.</p>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="proj-card reveal" id="card1" data-color="#a855f7">
+      <div class="proj-preview">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <div class="url-bar">cafe-bloom.thevakuru.shop</div>
+        </div>
+        <div style="padding:16px" id="cafePreview"></div>
+      </div>
+      <div class="proj-info">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <span style="font-size:32px">☕</span>
+          <div>
+            <h3 class="fd" style="margin-bottom:2px">Cafe Bloom</h3>
+            <div class="proj-type" style="color:#a855f7">Cafe Website</div>
+          </div>
+        </div>
+        <p class="proj-desc">Modern online presence for local cafes with menu, ordering system, and Instagram integration. Built to convert walk-in curiosity into loyal online customers.</p>
+        <div class="tags">
+          <span class="tag" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#a855f7">Menu System</span>
+          <span class="tag" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#a855f7">Order Management</span>
+          <span class="tag" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);color:#a855f7">Social Integration</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-label">Built with:</span>
+          <span class="tech">React</span><span class="tech">TailwindCSS</span><span class="tech">Firebase</span><span class="tech">Instagram API</span>
+        </div>
+        <a href="https://wa.me/919700171785" target="_blank" class="btn1" style="padding:12px 24px;border-radius:999px;font-size:14px;text-decoration:none;display:inline-block;background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 0 20px rgba(168,85,247,.4)">Build Similar Website →</a>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj-card reveal" id="card2" data-color="#10b981" style="margin-bottom:0">
+      <div class="proj-preview">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span style="background:#ef4444"></span>
+            <span style="background:#f59e0b"></span>
+            <span style="background:#10b981"></span>
+          </div>
+          <div class="url-bar">verdaherbs.thevakuru.shop</div>
+        </div>
+        <div style="padding:16px" id="herbPreview"></div>
+      </div>
+      <div class="proj-info">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+          <span style="font-size:32px">🌿</span>
+          <div>
+            <h3 class="fd" style="margin-bottom:2px">VerdaHerbs</h3>
+            <div class="proj-type" style="color:#10b981">Herbal Brand Website</div>
+          </div>
+        </div>
+        <p class="proj-desc">Premium ecommerce-style herbal product website with modern branding and smooth user experience. Every pixel crafted to communicate trust and natural luxury.</p>
+        <div class="tags">
+          <span class="tag" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#10b981">E-Commerce</span>
+          <span class="tag" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#10b981">Product Catalog</span>
+          <span class="tag" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:#10b981">Checkout Flow</span>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-label">Built with:</span>
+          <span class="tech">Next.js</span><span class="tech">Shopify</span><span class="tech">Framer Motion</span><span class="tech">Stripe</span>
+        </div>
+        <a href="https://wa.me/919700171785" target="_blank" class="btn1" style="padding:12px 24px;border-radius:999px;font-size:14px;text-decoration:none;display:inline-block;background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 0 20px rgba(16,185,129,.4)">Build Similar Website →</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px" class="reveal">
+      <p style="color:rgba(255,255,255,.4);font-size:14px;margin-bottom:16px">Want something like this for your business?</p>
+      <a href="https://wa.me/919700171785" target="_blank" class="wa" style="padding:16px 32px;border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Start Your Project
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Video / Demo Section -->
+<section id="videos" style="padding:128px 24px;position:relative">
+  <div class="sdiv" style="margin-bottom:64px"></div>
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" style="color:#3b82f6">Live Demos</div>
+      <h2 class="sec-title fd">See Our Work <span class="gt">In Action</span></h2>
+      <p class="sec-sub">Watch how our websites perform across devices, screens, and metrics that matter.</p>
+    </div>
+    <div class="vid-grid">
+      <div class="vid-card reveal ab" style="transition-delay:.0s">
+        <div class="vid-screen" id="vs1" style="background:#0a0a0a"></div>
+        <div class="vid-info">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="font-size:20px">🖥️</span>
+            <div>
+              <div class="vid-title fd">Website Walkthrough</div>
+              <div class="vid-desc">Full desktop experience demo</div>
+            </div>
+          </div>
+          <div class="vid-labels">
+            <span class="vlabel" style="background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.3)">Smooth Animations</span>
+            <span class="vlabel" style="background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.3)">Fast Load</span>
+            <span class="vlabel" style="background:rgba(168,85,247,.15);color:#a855f7;border:1px solid rgba(168,85,247,.3)">Modern UI</span>
+          </div>
+        </div>
+      </div>
+      <div class="vid-card reveal ab" style="transition-delay:.1s">
+        <div class="vid-screen" id="vs2" style="background:#0a0a0a"></div>
+        <div class="vid-info">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="font-size:20px">📱</span>
+            <div>
+              <div class="vid-title fd">Mobile Responsive</div>
+              <div class="vid-desc">Perfect on every screen size</div>
+            </div>
+          </div>
+          <div class="vid-labels">
+            <span class="vlabel" style="background:rgba(59,130,246,.15);color:#3b82f6;border:1px solid rgba(59,130,246,.3)">320px to 4K</span>
+            <span class="vlabel" style="background:rgba(59,130,246,.15);color:#3b82f6;border:1px solid rgba(59,130,246,.3)">Touch Optimized</span>
+            <span class="vlabel" style="background:rgba(59,130,246,.15);color:#3b82f6;border:1px solid rgba(59,130,246,.3)">PWA Ready</span>
+          </div>
+        </div>
+      </div>
+      <div class="vid-card reveal ab" style="transition-delay:.2s">
+        <div class="vid-screen" id="vs3" style="background:#0a0a0a"></div>
+        <div class="vid-info">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="font-size:20px">⚡</span>
+            <div>
+              <div class="vid-title fd">Speed Performance</div>
+              <div class="vid-desc">Lightning fast loading times</div>
+            </div>
+          </div>
+          <div class="vid-labels">
+            <span class="vlabel" style="background:rgba(6,182,212,.15);color:#06b6d4;border:1px solid rgba(6,182,212,.3)">&lt; 1s Load</span>
+            <span class="vlabel" style="background:rgba(6,182,212,.15);color:#06b6d4;border:1px solid rgba(6,182,212,.3)">90+ Score</span>
+            <span class="vlabel" style="background:rgba(6,182,212,.15);color:#06b6d4;border:1px solid rgba(6,182,212,.3)">SEO Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section id="why-us" style="padding:128px 24px;position:relative">
+  <div class="sdiv" style="margin-bottom:64px"></div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:384px;height:384px;border-radius:50%;background:#a855f7;opacity:.05;filter:blur(80px);pointer-events:none"></div>
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" style="color:#a855f7">Why Choose Us</div>
+      <h2 class="sec-title fd">Why Businesses Choose <span class="gt">TheVakuru</span></h2>
+      <p class="sec-sub">We combine cutting-edge design with proven conversion strategies to build websites that actually grow your business.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal" data-fc="#a855f7">
+        <div class="feat-icon" style="background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.3);box-shadow:0 0 20px rgba(168,85,247,.2)">✦</div>
+        <div class="feat-title fd">Premium Modern Design</div>
+        <p class="feat-desc">Every website we build is visually stunning, strategically designed, and built to impress. We don't use templates — every pixel is intentional.</p>
+        <div class="feat-details">
+          <div class="feat-detail"><span class="feat-dot" style="background:#a855f7"></span>Custom UI/UX Design</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#a855f7"></span>Brand-Aligned Aesthetics</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#a855f7"></span>Cinematic Animations</div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-fc="#3b82f6" style="transition-delay:.1s">
+        <div class="feat-icon" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);box-shadow:0 0 20px rgba(59,130,246,.2)">📱</div>
+        <div class="feat-title fd">Mobile Responsive Websites</div>
+        <p class="feat-desc">70% of web traffic is mobile. Your website will look and perform flawlessly on phones, tablets, and desktops — every screen, every resolution.</p>
+        <div class="feat-details">
+          <div class="feat-detail"><span class="feat-dot" style="background:#3b82f6"></span>Mobile-First Approach</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#3b82f6"></span>Touch Optimized</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#3b82f6"></span>All Screen Sizes</div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-fc="#06b6d4" style="transition-delay:.2s">
+        <div class="feat-icon" style="background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);box-shadow:0 0 20px rgba(6,182,212,.2)">⚡</div>
+        <div class="feat-title fd">Fast Loading Speed</div>
+        <p class="feat-desc">We optimize every image, every line of code, and every server request. Fast websites rank higher on Google and convert more visitors.</p>
+        <div class="feat-details">
+          <div class="feat-detail"><span class="feat-dot" style="background:#06b6d4"></span>&lt; 1s Load Time</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#06b6d4"></span>90+ PageSpeed Score</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#06b6d4"></span>CDN Powered</div>
+        </div>
+      </div>
+      <div class="feat-card reveal" data-fc="#10b981" style="transition-delay:.3s">
+        <div class="feat-icon" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);box-shadow:0 0 20px rgba(16,185,129,.2)">💬</div>
+        <div class="feat-title fd">WhatsApp & Social Integration</div>
+        <p class="feat-desc">We build direct WhatsApp chat buttons, Instagram feeds, and social media connections so your customers can reach you instantly.</p>
+        <div class="feat-details">
+          <div class="feat-detail"><span class="feat-dot" style="background:#10b981"></span>WhatsApp Chat Button</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#10b981"></span>Instagram Feed</div>
+          <div class="feat-detail"><span class="feat-dot" style="background:#10b981"></span>One-Tap Contact</div>
+        </div>
+      </div>
+    </div>
+    <!-- Process -->
+    <div class="process reveal" style="margin-top:80px">
+      <div style="text-align:center;margin-bottom:40px">
+        <div style="color:rgba(255,255,255,.4);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px">Our Process</div>
+        <div class="fd" style="font-size:24px;font-weight:700">From Idea to Live in Days</div>
+      </div>
+      <div class="proc-steps">
+        <div class="proc-line" style="display:none" id="procLine"></div>
+        <div class="proc-step"><div class="proc-num">01</div><div class="proc-label fd">Briefing</div><div class="proc-text">We understand your brand, goals, and target audience.</div></div>
+        <div class="proc-step"><div class="proc-num">02</div><div class="proc-label fd">Design</div><div class="proc-text">We craft a premium design tailored to your business identity.</div></div>
+        <div class="proc-step"><div class="proc-num">03</div><div class="proc-label fd">Build</div><div class="proc-text">Fast, modern, and responsive website built to convert.</div></div>
+        <div class="proc-step"><div class="proc-num">04</div><div class="proc-label fd">Launch</div><div class="proc-text">Your website goes live. You start getting customers.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" style="padding:128px 0;position:relative;overflow:hidden">
+  <div class="sdiv" style="margin-bottom:64px"></div>
+  <div style="padding:0 24px;margin-bottom:48px">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" style="color:#06b6d4">Social Proof</div>
+      <h2 class="sec-title fd">What Our Clients <span class="gt">Say</span></h2>
+      <p class="sec-sub">Real results from real businesses. These aren't just reviews — they're transformations.</p>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div class="fade-l"></div>
+    <div class="fade-r"></div>
+    <div class="test-track" id="testTrack"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="padding:128px 24px;position:relative">
+  <div class="sdiv" style="margin-bottom:64px"></div>
+  <div style="position:absolute;top:50%;left:25%;width:256px;height:256px;border-radius:50%;background:#a855f7;opacity:.1;filter:blur(80px);pointer-events:none;transform:translate(-50%,-50%)"></div>
+  <div style="position:absolute;top:50%;right:25%;width:256px;height:256px;border-radius:50%;background:#3b82f6;opacity:.1;filter:blur:80px;pointer-events:none;transform:translate(50%,-50%)"></div>
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow" style="color:#a855f7">Get In Touch</div>
+      <h2 class="sec-title fd">Let's Build Your <span class="gt">Website</span></h2>
+      <p class="sec-sub">Get your business online with a premium website. Choose your preferred way to reach us.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="quick-links reveal">
+        <a href="https://wa.me/919700171785" target="_blank" class="ql-btn wa">
+          <div class="ql-icon" style="background:rgba(255,255,255,.15)">
+            <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </div>
+          <div>
+            <span class="ql-title">WhatsApp Us</span>
+            <span class="ql-sub">+91 9700171785 — Fastest response</span>
+          </div>
+          <svg class="ql-arr" width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://instagram.com/thevakuru" target="_blank" class="ql-btn" style="background:linear-gradient(135deg,rgba(225,48,108,.2),rgba(131,58,180,.2));border:1px solid rgba(225,48,108,.3);transition:all .3s">
+          <div class="ql-icon" style="background:linear-gradient(135deg,rgba(225,48,108,.3),rgba(131,58,180,.3))">
+            <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <div>
+            <span class="ql-title">Instagram DM</span>
+            <span class="ql-sub">@thevakuru.shop</span>
+          </div>
+          <svg class="ql-arr" width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="mailto:hello@thevakuru.shop" class="ql-btn glass" style="transition:all .3s">
+          <div class="ql-icon" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2);font-size:24px">✉️</div>
+          <div>
+            <span class="ql-title">Email Us</span>
+            <span class="ql-sub">hello@thevakuru.shop</span>
+          </div>
+          <svg class="ql-arr" width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <div class="trust">
+          <div class="trust-label">Why Contact Us?</div>
+          <div class="trust-item">✅ Free consultation — no commitment</div>
+          <div class="trust-item">⚡ Respond within 24 hours</div>
+          <div class="trust-item">🔒 Your info is safe with us</div>
+          <div class="trust-item">💯 100% satisfaction guarantee</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="form-card" id="formCard">
+          <div class="form-title fd">Get My Website 🚀</div>
+          <div id="formFields">
+            <div class="fl-group">
+              <label class="fl-label">Your Name *</label>
+              <input type="text" class="di" id="fname" placeholder="John Doe"/>
+            </div>
+            <div class="fl-group">
+              <label class="fl-label">Business Name</label>
+              <input type="text" class="di" id="fbiz" placeholder="My Awesome Business"/>
+            </div>
+            <div class="fl-group">
+              <label class="fl-label">Phone Number *</label>
+              <input type="tel" class="di" id="fphone" placeholder="+91 98765 43210"/>
+            </div>
+            <div class="fl-group">
+              <label class="fl-label">Message</label>
+              <textarea class="di" id="fmsg" rows="3" placeholder="Tell us about your website needs..." style="resize:none"></textarea>
+            </div>
+            <button class="wa" onclick="submitForm()" style="width:100%;padding:16px;border-radius:12px;font-size:15px;font-weight:600;color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Sans',sans-serif;margin-top:8px">
+              <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Send via WhatsApp
+            </button>
+            <p class="form-hint">This will open WhatsApp with your details pre-filled</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">TheVakuru<span>.shop</span></div>
+      <p class="footer-desc">Premium web design and development agency. We build modern, fast websites that turn visitors into loyal customers.</p>
+      <div class="socials">
+        <a href="https://wa.me/919700171785" target="_blank" class="social-btn" id="swa">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+        <a href="https://instagram.com/thevakuru" target="_blank" class="social-btn" id="sig">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <a class="footer-link" href="#work">Our Work</a>
+      <a class="footer-link" href="#why-us">Why Choose Us</a>
+      <a class="footer-link" href="#testimonials">Testimonials</a>
+      <a class="footer-link" href="#contact">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <span class="footer-link" style="cursor:default">Cafe Websites</span>
+      <span class="footer-link" style="cursor:default">Brand Websites</span>
+      <span class="footer-link" style="cursor:default">E-Commerce Stores</span>
+      <span class="footer-link" style="cursor:default">Portfolio Websites</span>
+      <span class="footer-link" style="cursor:default">Landing Pages</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 TheVakuru.shop — All rights reserved</span>
+    <div class="avail"><span class="dot"></span>Available for new projects</div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<a href="https://wa.me/919700171785" target="_blank" id="float-wa">
+  <span class="ping"></span>
+  <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// ── LOADER ──
+let prog = 0;
+const fill = document.getElementById('lbarfill');
+const pct = document.getElementById('lpct');
+const loaderInt = setInterval(() => {
+  prog = Math.min(100, prog + Math.random() * 15);
+  fill.style.width = prog + '%';
+  pct.textContent = Math.round(prog) + '%';
+  if (prog >= 100) {
+    clearInterval(loaderInt);
+    setTimeout(() => {
+      document.getElementById('loader').style.transition = 'opacity .5s';
+      document.getElementById('loader').style.opacity = '0';
+      setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+    }, 300);
+  }
+}, 100);
+
+// ── CURSOR ──
+const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
+(function animCursor() {
+  fx += (mx - fx) * 0.12; fy += (my - fy) * 0.12;
+  cur2.style.left = fx + 'px'; cur2.style.top = fy + 'px';
+  requestAnimationFrame(animCursor);
+})();
+
+// ── NAVBAR ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+function toggleMenu() {
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobMenu').classList.remove('open');
+}
+
+// ── HERO WORD CYCLE ──
+const words = ['Customers','Revenue','Growth','Results'];
+let wi = 0;
+const hw = document.getElementById('heroWord');
+function cycleWord() {
+  hw.style.opacity = '0'; hw.style.transform = 'translateY(20px)';
+  hw.style.transition = 'all .3s ease';
+  setTimeout(() => {
+    hw.textContent = words[wi = (wi + 1) % words.length];
+    hw.style.opacity = '1'; hw.style.transform = 'translateY(0)';
+  }, 300);
+}
+hw.textContent = words[0]; hw.style.opacity = '1';
+setInterval(cycleWord, 2500);
+
+// ── PARTICLE CANVAS ──
+const canvas = document.getElementById('pcanvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+const colors = ['#a855f7','#3b82f6','#06b6d4','#8b5cf6'];
+const pts = Array.from({length:100}, () => ({
+  x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+  vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4,
+  r: Math.random()*2+.5, a: Math.random()*.6+.1,
+  col: colors[Math.floor(Math.random()*colors.length)]
+}));
+let pmx = 0, pmy = 0;
+canvas.addEventListener('mousemove', e => { const r = canvas.getBoundingClientRect(); pmx = e.clientX - r.left; pmy = e.clientY - r.top; });
+function drawCanvas() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle = 'rgba(168,85,247,.04)'; ctx.lineWidth = 1;
+  for(let x=0;x<canvas.width;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}
+  for(let y=0;y<canvas.height;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}
+  const t = Date.now()*.001;
+  [{x:canvas.width*.2+Math.sin(t*.3)*50,y:canvas.height*.3+Math.cos(t*.2)*40,c:'#a855f7'},
+   {x:canvas.width*.8+Math.sin(t*.4)*60,y:canvas.height*.6+Math.cos(t*.3)*50,c:'#3b82f6'},
+   {x:canvas.width*.5+Math.sin(t*.2)*80,y:canvas.height*.8+Math.cos(t*.5)*30,c:'#06b6d4'}
+  ].forEach(o => {
+    const g = ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,200);
+    g.addColorStop(0,o.c+'20'); g.addColorStop(1,'transparent');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(o.x,o.y,200,0,Math.PI*2); ctx.fill();
+  });
+  pts.forEach(p => {
+    const dx=p.x-pmx,dy=p.y-pmy,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<120){p.vx+=(dx/d)*.04;p.vy+=(dy/d)*.04;}
+    p.x+=p.vx; p.y+=p.vy; p.vx*=.995; p.vy*=.995;
+    if(p.x<0)p.x=canvas.width; if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height; if(p.y>canvas.height)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.col; ctx.globalAlpha=p.a; ctx.fill(); ctx.globalAlpha=1;
+  });
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<100){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(168,85,247,${.12*(1-d/100)})`;ctx.lineWidth=.5;ctx.stroke();}
+  }
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+
+// ── PROJECT CARD PREVIEWS ──
+function makePreview(el, color, name, items) {
+  el.innerHTML = `
+    <div style="color:${color};font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin-bottom:8px">${name}</div>
+    <div style="display:inline-block;font-size:11px;border-radius:999px;padding:2px 10px;background:${color}20;border:1px solid ${color}40;color:${color};margin-bottom:12px">Preview</div>
+    <div style="display:flex;gap:12px;margin-bottom:16px">
+      ${['Menu','About','Order'].map(i=>`<span style="color:rgba(255,255,255,.4);font-size:11px">${i}</span>`).join('')}
+    </div>
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:32px;margin-bottom:8px">${name==='Cafe Bloom'?'☕':'🌿'}</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:16px">${name==='Cafe Bloom'?'Freshly Brewed.':'Nature\'s Best.'}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+      ${items.map(i=>`<div style="border-radius:8px;padding:6px;text-align:center;font-size:10px;background:${color}10;border:1px solid ${color}20;color:rgba(255,255,255,.7)">${i}</div>`).join('')}
+    </div>`;
+}
+makePreview(document.getElementById('cafePreview'),'#a855f7','Cafe Bloom',['Espresso ₹99','Cappuccino ₹129','Cold Brew ₹149']);
+makePreview(document.getElementById('herbPreview'),'#10b981','VerdaHerbs',['Ashwagandha ₹499','Brahmi Oil ₹349','Neem ₹299']);
+
+// ── 3D TILT ──
+[['card1','#a855f7'],['card2','#10b981']].forEach(([id,col]) => {
+  const card = document.getElementById(id);
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX-r.left-r.width/2)/(r.width/2))*8;
+    const y = -((e.clientY-r.top-r.height/2)/(r.height/2))*8;
+    card.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg) scale(1.02)`;
+    card.style.boxShadow = `0 30px 80px ${col}30, 0 0 0 1px ${col}40`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale(1)';
+    card.style.boxShadow = '';
+  });
+});
+
+// ── FEATURE CARD GLOW ──
+document.querySelectorAll('.feat-card').forEach(card => {
+  const col = card.dataset.fc;
+  card.addEventListener('mouseenter', () => { card.style.boxShadow = `0 0 40px ${col}20`; card.style.borderColor = col+'40'; });
+  card.addEventListener('mouseleave', () => { card.style.boxShadow = ''; card.style.borderColor = ''; });
+});
+
+// ── VIDEO SECTION CANVASES ──
+function makeVidCanvas(id, color, type) {
+  const container = document.getElementById(id);
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'width:100%;height:100%;display:block';
+  container.appendChild(cv);
+  const c = cv.getContext('2d');
+  let f = 0;
+  function resize() { cv.width = container.offsetWidth; cv.height = container.offsetHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function draw() {
+    c.clearRect(0,0,cv.width,cv.height);
+    c.fillStyle='#0a0a0a'; c.fillRect(0,0,cv.width,cv.height);
+    const t = f/60;
+    if(type==='walkthrough') {
+      const scrollOff = (t*40)%100;
+      c.fillStyle='rgba(168,85,247,.1)'; c.beginPath(); c.roundRect(8,8-scrollOff,cv.width-16,60,8); c.fill();
+      c.fillStyle='rgba(255,255,255,.05)';
+      [[8,76-scrollOff,cv.width/3-12,24],[cv.width/3+4,76-scrollOff,cv.width/3-8,24],[cv.width*2/3+4,76-scrollOff,cv.width/3-12,24]].forEach(r=>{c.beginPath();c.roundRect(...r,4);c.fill();});
+      c.fillStyle='rgba(168,85,247,.08)'; c.beginPath(); c.roundRect(8,112-scrollOff,cv.width-16,80,8); c.fill();
+      c.fillStyle='rgba(255,255,255,.03)';
+      [[8,204-scrollOff,cv.width/2-12,20,4],[cv.width/2+4,204-scrollOff,cv.width/2-12,20,4]].forEach(r=>{c.beginPath();c.roundRect(...r);c.fill();});
+      c.fillStyle=color+'40';
+      c.font='bold 11px Syne,sans-serif'; c.fillText('Cafe Bloom',12,25);
+    } else if(type==='mobile') {
+      const pw=90,ph=170,px=(cv.width-pw)/2-20,py=(cv.height-ph)/2;
+      c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=2;
+      c.beginPath(); c.roundRect(px,py,pw,ph,12); c.stroke();
+      c.fillStyle='#111'; c.beginPath(); c.roundRect(px,py,pw,ph,12); c.fill();
+      c.fillStyle='rgba(0,0,0,.6)'; c.beginPath(); c.roundRect(px+10,py+4,pw-20,8,4); c.fill();
+      c.fillStyle=color+'40'; c.beginPath(); c.roundRect(px+6,py+16,pw-12,30,4); c.fill();
+      c.fillStyle='rgba(255,255,255,.1)';
+      [[px+6,py+50,pw-12,8,2],[px+6,py+62,(pw-12)*.75,6,2]].forEach(r=>{c.beginPath();c.roundRect(...r);c.fill();});
+      const bw = (px+(pw-12)*.7+Math.sin(t*Math.PI*2)*10)-px-6;
+      c.fillStyle=color+'30'; c.beginPath(); c.roundRect(px+6,py+72,bw,20,4); c.fill();
+      c.strokeStyle=color+'50'; c.beginPath(); c.roundRect(px+6,py+72,bw,20,4); c.stroke();
+      const dw=130,dh=140,dx=px+pw+16,dy=(cv.height-dh)/2;
+      c.strokeStyle='rgba(255,255,255,.1)'; c.lineWidth=1.5;
+      c.beginPath(); c.roundRect(dx,dy,dw,dh,8); c.stroke();
+      c.fillStyle='#111'; c.beginPath(); c.roundRect(dx,dy,dw,dh,8); c.fill();
+      c.fillStyle='rgba(0,0,0,.5)'; c.beginPath(); c.roundRect(dx,dy,dw,10,{upperLeft:8,upperRight:8}); c.fill();
+      c.fillStyle=color+'30'; c.beginPath(); c.roundRect(dx+6,dy+14,dw-12,40,4); c.fill();
+    } else {
+      const score = Math.round(90+Math.sin(t*Math.PI*2)*5);
+      const cx2=cv.width/2,cy2=cv.height*.4,rad=50;
+      c.strokeStyle='rgba(255,255,255,.05)'; c.lineWidth=4;
+      c.beginPath(); c.arc(cx2,cy2,rad,0,Math.PI*2); c.stroke();
+      c.strokeStyle=color; c.lineWidth=4;
+      c.lineCap='round';
+      const sa=-Math.PI/2, ea=sa+(score/100)*Math.PI*2;
+      c.beginPath(); c.arc(cx2,cy2,rad,sa,ea); c.shadowColor=color; c.shadowBlur=8; c.stroke(); c.shadowBlur=0;
+      c.fillStyle=color; c.font='bold 20px Syne,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+      c.fillText(score,cx2,cy2-6);
+      c.fillStyle='rgba(255,255,255,.3)'; c.font='10px DM Sans,sans-serif'; c.fillText('Score',cx2,cy2+12);
+      const metrics=[['Load Time','0.8s',85],['FCP','0.6s',90],['LCP','1.1s',75]];
+      const startY=cy2+rad+20;
+      metrics.forEach(([label,val,w],i)=>{
+        const y=startY+i*30;
+        c.fillStyle='rgba(255,255,255,.4)'; c.font='10px DM Sans,sans-serif'; c.textAlign='left';
+        c.fillText(label,10,y); c.fillStyle=color; c.textAlign='right'; c.fillText(val,cv.width-10,y);
+        c.fillStyle='rgba(255,255,255,.05)'; c.beginPath(); c.roundRect(10,y+4,cv.width-20,4,2); c.fill();
+        c.fillStyle=color; c.shadowColor=color; c.shadowBlur=4;
+        c.beginPath(); c.roundRect(10,y+4,(cv.width-20)*(w/100),4,2); c.fill(); c.shadowBlur=0;
+      });
+    }
+    f++; requestAnimationFrame(draw);
+  }
+  draw();
+}
+makeVidCanvas('vs1','#a855f7','walkthrough');
+makeVidCanvas('vs2','#3b82f6','mobile');
+makeVidCanvas('vs3','#06b6d4','speed');
+
+// ── TESTIMONIALS ──
+const testData=[
+  {n:'Ravi Kumar',r:'Cafe Owner, Nagpur',t:'Our cafe started getting more online customers after the new website. Orders through the site tripled within the first month.',col:'#a855f7',av:'RK'},
+  {n:'Priya Sharma',r:'Herbal Brand Founder',t:'Very professional and modern design. TheVakuru understood our brand vision perfectly and delivered a premium international-looking website.',col:'#3b82f6',av:'PS'},
+  {n:'Mohammed Farhan',r:'Fashion Boutique',t:'Fast delivery and smooth communication throughout the project. They responded to every change request quickly. 10 out of 10 experience.',col:'#06b6d4',av:'MF'},
+  {n:'Ananya Reddy',r:'Fitness Studio Owner',t:'The website is stunning on mobile. All my clients say it looks amazing. The WhatsApp button has been a game changer for new leads.',col:'#10b981',av:'AR'},
+  {n:'Sanjay Patel',r:'Restaurant Chain',t:'Professional, creative, and delivery was faster than expected. Our online bookings went up significantly after the website launch.',col:'#f59e0b',av:'SP'},
+];
+const track = document.getElementById('testTrack');
+[...testData,...testData].forEach(d=>{
+  const el=document.createElement('div');
+  el.className='test-card';
+  el.innerHTML=`
+    <div class="stars">${'<svg width="12" height="12" fill="#f59e0b" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>'.repeat(5)}</div>
+    <p class="test-text">"${d.t}"</p>
+    <div class="test-author">
+      <div class="avatar" style="background:linear-gradient(135deg,${d.col},${d.col}80);box-shadow:0 0 10px ${d.col}40">${d.av}</div>
+      <div><div class="author-name">${d.n}</div><div class="author-role">${d.r}</div></div>
+    </div>
+    <div class="quote-mark">"</div>`;
+  el.addEventListener('mouseenter',()=>{el.style.boxShadow=`0 0 30px ${d.col}20`;isPaused=true;});
+  el.addEventListener('mouseleave',()=>{el.style.boxShadow='';isPaused=false;});
+  track.appendChild(el);
+});
+let tpos=0, isPaused=false;
+(function scrollTest(){
+  if(!isPaused){tpos+=.5;if(tpos>=track.scrollWidth/2)tpos=0;track.scrollLeft=tpos;}
+  requestAnimationFrame(scrollTest);
+})();
+
+// ── CONTACT FORM ──
+function submitForm(){
+  const name=document.getElementById('fname').value;
+  const biz=document.getElementById('fbiz').value;
+  const phone=document.getElementById('fphone').value;
+  const msg=document.getElementById('fmsg').value;
+  if(!name||!phone){alert('Please fill in your name and phone number');return;}
+  const txt=encodeURIComponent(`Hello! I'd like to get a website built.\n\nName: ${name}\nBusiness: ${biz}\nPhone: ${phone}\n\nMessage: ${msg||"Let's discuss!"}`);
+  window.open(`https://wa.me/919700171785?text=${txt}`,'_blank');
+  document.getElementById('formFields').innerHTML=`
+    <div class="success-msg">
+      <div class="emoji">🎉</div>
+      <h3 class="fd">WhatsApp Opened!</h3>
+      <p>We'll get back to you within 24 hours.</p>
+    </div>`;
+}
+
+// ── SCROLL REVEAL ──
+const ro = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── PROCESS LINE ──
+function checkProcLine(){
+  const w=window.innerWidth;
+  document.getElementById('procLine').style.display=w>=768?'block':'none';
+}
+checkProcLine(); window.addEventListener('resize',checkProcLine);
+
+// ── SOCIAL HOVER ──
+document.getElementById('swa').addEventListener('mouseenter',function(){this.style.borderColor='rgba(37,211,102,.5)';this.style.boxShadow='0 0 15px rgba(37,211,102,.3)';this.style.color='#25d366';});
+document.getElementById('swa').addEventListener('mouseleave',function(){this.style.borderColor='';this.style.boxShadow='';this.style.color='';});
+document.getElementById('sig').addEventListener('mouseenter',function(){this.style.borderColor='rgba(225,48,108,.5)';this.style.boxShadow='0 0 15px rgba(225,48,108,.3)';this.style.color='#e1306c';});
+document.getElementById('sig').addEventListener('mouseleave',function(){this.style.borderColor='';this.style.boxShadow='';this.style.color='';});
+</script>
+</body>
+</html>
